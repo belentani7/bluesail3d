@@ -1,0 +1,597 @@
+/* Blue Sail visual system — editorial mediterráneo, refinado para contraste y lectura. */
+:root {
+  --ink: #102b37;
+  --deep: #08232e;
+  --sea: #126873;
+  --aqua: #8bd2c7;
+  --coral: #b64d36;
+  --cream: #f3f0e7;
+  --paper: #f8f6f0;
+  --line: #d5ddd6;
+  --muted: #596f73;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, select, [tabindex]):focus-visible {
+  outline: 3px solid #e28a63;
+  outline-offset: 3px;
+}
+
+.hero {
+  background: #447f89;
+}
+
+.hero-atmosphere {
+  background:
+    linear-gradient(90deg, rgba(4, 26, 38, .82) 0%, rgba(4, 29, 40, .59) 29%, rgba(7, 34, 44, .12) 62%, transparent 84%),
+    linear-gradient(0deg, rgba(5, 24, 34, .5), transparent 32%, rgba(5, 24, 34, .25));
+}
+
+.header {
+  border-bottom-color: rgba(255, 255, 255, .24);
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(4, 26, 36, .18), transparent);
+}
+
+.brand {
+  letter-spacing: .17em;
+}
+
+.brand-mark {
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .045);
+}
+
+.nav button:not(.nav-cta) {
+  position: relative;
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.nav button:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 5px;
+  height: 1px;
+  background: var(--aqua);
+  transition: right .22s ease;
+}
+
+.nav button:not(.nav-cta):hover::after,
+.nav button:not(.nav-cta):focus-visible::after {
+  right: 0;
+}
+
+.nav .nav-cta {
+  min-height: 44px;
+  border-color: rgba(255, 255, 255, .82);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.nav .nav-cta:hover {
+  background: #fff;
+  color: var(--deep);
+  transform: translateY(-1px);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+.eyebrow.dark {
+  color: #4e666b;
+}
+
+.hero-copy h1,
+.booking-info h2 {
+  letter-spacing: -.035em;
+  line-height: .92;
+  text-shadow: 0 2px 24px rgba(2, 24, 33, .14);
+}
+
+.hero-copy p {
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, .94);
+}
+
+.button {
+  min-height: 50px;
+  font-size: 13px;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.button-light {
+  box-shadow: 0 10px 28px rgba(4, 25, 34, .2);
+}
+
+.button-light:hover {
+  background: #eff7f3;
+  box-shadow: 0 14px 32px rgba(4, 25, 34, .26);
+}
+
+.text-link {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.hero-meta {
+  font-size: 10px;
+}
+
+.mode-switch,
+.camera-switch {
+  background: rgba(5, 29, 39, .76);
+  border-color: rgba(255, 255, 255, .28);
+  box-shadow: 0 8px 24px rgba(4, 25, 34, .14);
+}
+
+.mode-switch button,
+.camera-switch button {
+  min-height: 42px;
+  font-size: 11px;
+}
+
+.mode-switch button.selected,
+.camera-switch button.selected {
+  background: #f8f6f0;
+  color: #102b37;
+}
+
+.drag-hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, .78);
+}
+
+.fact-ribbon {
+  background: #08232e;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.fact-ribbon>div>span {
+  font-size: 40px;
+}
+
+.fact-ribbon small {
+  color: rgba(255, 255, 255, .76);
+  font-size: 10px;
+}
+
+.fact-ribbon .unit {
+  color: var(--aqua);
+}
+
+.ribbon-price>span {
+  color: #f4b28e;
+}
+
+.section-pad {
+  padding-top: clamp(76px, 8.5vw, 116px);
+  padding-bottom: clamp(76px, 8.5vw, 116px);
+}
+
+.section-heading h2,
+.boat-copy h2,
+.route-copy h2,
+.gallery-head h2 {
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+
+.section-intro,
+.route-copy>p,
+.boat-copy p,
+.booking-info p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.section-intro,
+.route-copy>p {
+  color: var(--muted);
+}
+
+.timeline-footer {
+  font-size: 11px;
+  color: #405a61;
+}
+
+.time-stop small,
+.departure-buttons small,
+.route-stops small {
+  color: #566e72;
+  font-size: 10px;
+}
+
+.departure-buttons>button {
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.departure-buttons>button:hover {
+  background: #eef2eb;
+  transform: translateY(-2px);
+}
+
+.departure-buttons>button.departure-active {
+  border-color: var(--sea);
+  background: #e5efea;
+  box-shadow: inset 0 -2px 0 var(--sea);
+}
+
+.boat-section {
+  background: #0b2b36;
+}
+
+.boat-photo img {
+  filter: saturate(.94) contrast(1.025);
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+
+.boat-photo:hover img {
+  transform: scale(1.025);
+}
+
+.boat-copy p {
+  color: #d1ddd8;
+}
+
+.specs span {
+  font-size: 9px;
+  color: rgba(255, 255, 255, .72);
+}
+
+.boat-view-link {
+  min-height: 44px;
+  font-size: 12px;
+}
+
+.map-art {
+  border: 1px solid rgba(18, 104, 115, .16);
+  border-radius: 4px 24px 4px 24px;
+  background: radial-gradient(ellipse at 18% 78%, #d2e6dc, #dcebe3 47%, #e7eee4 100%);
+  box-shadow: 0 18px 48px rgba(22, 61, 67, .08);
+}
+
+.map-grid {
+  opacity: .32;
+  background-size: 42px 42px;
+}
+
+.coast-land {
+  fill: #eee9dc;
+  stroke: #9bb8ab;
+}
+
+.depth-line {
+  stroke: #6ba6a0;
+  opacity: .58;
+}
+
+.route-path {
+  stroke: var(--coral);
+  stroke-width: 3.5;
+}
+
+.map-dot {
+  fill: var(--coral);
+}
+
+.map-dot-alt {
+  fill: var(--sea);
+}
+
+.map-title {
+  font-size: 10px;
+  color: #245b63;
+}
+
+.map-title small {
+  font-size: 8px;
+  color: #526f70;
+}
+
+.map-place {
+  color: #3e6265;
+  font-size: 15px;
+}
+
+.included-section {
+  background: #e9eee7;
+}
+
+.included-index {
+  color: #126873;
+}
+
+.included-item>div>span {
+  font-size: 12px;
+  color: #3e595e;
+}
+
+.included-item svg,
+.safety-note>svg {
+  color: var(--sea);
+}
+
+.safety-note {
+  color: #4e6669;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.safety-note a {
+  color: #075763;
+  text-decoration-thickness: 1px;
+}
+
+.gallery-head p {
+  font-size: 13px;
+  color: #566d70;
+}
+
+.gallery-main {
+  border-radius: 3px 22px 3px 22px;
+  box-shadow: 0 22px 55px rgba(16, 43, 55, .14);
+}
+
+.gallery-main>img {
+  filter: saturate(.98);
+}
+
+.gallery-controls button,
+.gallery-next {
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.gallery-controls button:hover {
+  background: var(--sea);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.gallery-next:hover {
+  background: rgba(8, 35, 46, .82);
+  transform: translateX(2px);
+}
+
+.gallery-thumbs button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 2px;
+}
+
+.booking-section {
+  background: #08232e;
+}
+
+.booking-info p {
+  color: #d1dfda;
+}
+
+.booking-bullets span {
+  font-size: 10px;
+  color: #e0e9e4;
+}
+
+.booking-card {
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 3px 20px 3px 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .24);
+}
+
+.booking-capacity {
+  color: #52676a;
+  font-size: 9px;
+}
+
+.slot-choices button {
+  min-height: 60px;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.slot-choices button:hover {
+  border-color: var(--sea);
+  transform: translateY(-1px);
+}
+
+.slot-choices button.slot-active {
+  background: #e5efea;
+  border-color: var(--sea);
+  box-shadow: inset 0 -2px 0 var(--sea);
+}
+
+.guest-row>div:first-child {
+  font-size: 12px;
+}
+
+.guest-row small,
+.slot-choices button small {
+  color: #596f72;
+  font-size: 10px;
+}
+
+.stepper button {
+  min-width: 36px;
+  min-height: 36px;
+  color: #0d5963;
+}
+
+.total-row {
+  font-size: 12px;
+  color: #4e6669;
+}
+
+.button-coral {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(182, 77, 54, .18);
+}
+
+.button-coral:hover {
+  background: #9f402d;
+  box-shadow: 0 12px 28px rgba(182, 77, 54, .25);
+}
+
+.booking-disclaimer {
+  font-size: 10px;
+  color: #5c6d6c;
+}
+
+.footer {
+  background: #061c26;
+}
+
+.footer p {
+  color: #d3e1db;
+}
+
+.footer-meta {
+  color: #c0d0ca;
+  font-size: 9px;
+}
+
+.hotspot-info>button:focus-visible {
+  outline-color: #f4b28e;
+}
+
+.hotspot-info>p {
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  .nav { gap: 14px; }
+  .nav button:not(.nav-cta) { font-size: 12px; }
+  .section-pad { padding-top: 82px; padding-bottom: 82px; }
+}
+
+@media (max-width: 680px) {
+  .hero-atmosphere {
+    background: linear-gradient(90deg, rgba(4, 26, 38, .73), rgba(4, 29, 40, .3)), linear-gradient(0deg, rgba(5, 24, 34, .6), transparent 47%, rgba(5, 24, 34, .3));
+  }
+  .hero-copy h1 { letter-spacing: -.03em; line-height: .94; }
+  .hero-copy p { font-size: 14px; line-height: 1.65; }
+  .eyebrow { font-size: 9px; }
+  .mode-switch button,
+  .camera-switch button { min-height: 40px; }
+  .section-pad { padding: 72px 23px; }
+  .section-intro,
+  .route-copy>p,
+  .boat-copy p,
+  .booking-info p { font-size: 13px; }
+  .time-stop small,
+  .departure-buttons small { font-size: 9px; }
+  .included-item>div>span { font-size: 11px; }
+  .booking-section { gap: 28px; }
+  .booking-card { padding: 20px; }
+  .footer-meta { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boat-photo img { transition: none; }
+}
+
+/* Ajuste fino tras revisar el encuadre móvil: el titular debe envolver sin recorte. */
+@media (max-width: 680px) {
+  .hero-copy h1 {
+    font-size: clamp(46px, 12vw, 74px);
+    line-height: .98;
+  }
+
+  .hero-copy h1 span {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 12px;
+  padding: 11px 16px;
+  color: #fff;
+  background: var(--deep);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.quality-control select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 0;
+  color: #f8f6f0;
+  background: rgba(5, 29, 39, .82);
+  font: inherit;
+  font-size: 10px;
+}
+
+.hotspot-directory {
+  position: absolute;
+  z-index: 3;
+  top: 112px;
+  left: clamp(24px, 6vw, 96px);
+  max-width: min(290px, calc(100vw - 36px));
+  color: #fff;
+  background: rgba(5, 29, 39, .78);
+  border: 1px solid rgba(255, 255, 255, .26);
+  backdrop-filter: blur(12px);
+}
+
+.hotspot-directory summary {
+  min-height: 42px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.hotspot-directory > div {
+  display: grid;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
+
+.hotspot-directory button {
+  min-height: 40px;
+  padding: 8px 14px;
+  text-align: left;
+  color: #f8f6f0;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+}
+
+.hotspot-directory button:hover { background: rgba(255, 255, 255, .12); }
+.api-status { margin: 10px 0 0; color: #53676a; font-size: 10px; line-height: 1.5; }
+.api-fallback { color: #81513e; }
+.api-loading { color: #53676a; }
+
+@media (max-width: 680px) {
+  .hotspot-directory { top: 83px; left: 12px; }
+  .quality-control select { min-height: 36px; font-size: 9px; }
+  .api-status { font-size: 9px; }
+}

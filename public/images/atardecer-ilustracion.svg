@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t">
+  <title id="t">Ilustración del mar al atardecer en la Costa Brava</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a52"/><stop offset=".42" stop-color="#c9685a"/><stop offset=".68" stop-color="#f0a06a"/><stop offset="1" stop-color="#f6d9a8"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6f63"/><stop offset=".35" stop-color="#4a5a60"/><stop offset="1" stop-color="#122e3a"/></linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e5"/><stop offset="1" stop-color="#a9b6b6"/></linearGradient>
+    <linearGradient id="sail" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fdf8ea"/><stop offset="1" stop-color="#d5c8ad"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="428" cy="336" r="92" fill="#ffe2b0" opacity=".95"/>
+  <rect y="364" width="800" height="236" fill="url(#sea)"/>
+  <path d="M280 364h296l-24-20H304Z" fill="#0d2732" opacity=".9"/>
+  <g fill="none" stroke="#ffd9a6" stroke-width="4" opacity=".55">
+    <path d="M376 388h104"/><path d="M344 416h168"/><path d="M308 448h240"/><path d="M276 488h304"/><path d="M248 534h360"/>
+  </g>
+  <g transform="translate(470 292) scale(.36)" opacity=".95">
+    <path d="M64 288c22 26 96 38 190 38 122 0 232-30 282-54l-30-10c-64 26-150 42-236 42-88 0-158-12-206-16Z" fill="url(#hull)"/>
+    <rect x="92" y="244" width="452" height="11" rx="5.5" fill="#e9e7dc"/>
+    <path d="M212 244v-44h206v44Z" fill="#f7f6ee" stroke="#c6d2ce" stroke-width="4"/>
+    <rect x="332" y="86" width="8" height="160" fill="#e8e5d8"/>
+    <path d="M341 92c50 44 78 96 86 146l-86 4Z" fill="url(#sail)"/>
+    <path d="M328 104 218 240h110Z" fill="url(#sail)" opacity=".94"/>
+    <g stroke="#dfe6e0" stroke-width="2.4" opacity=".7"><path d="M335 90 528 262"/><path d="M335 90 128 258"/></g>
+  </g>
+  <g stroke="#efe6d6" stroke-width="3" opacity=".7" fill="none">
+    <path d="M72 392v-28"/><path d="M88 400v-40"/><path d="M104 392v-24"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="120" cy="104" r="3" opacity=".8"/><circle cx="192" cy="68" r="2.4" opacity=".6"/>
+    <circle cx="660" cy="80" r="2.8" opacity=".7"/><circle cx="712" cy="152" r="2" opacity=".5"/>
+    <circle cx="544" cy="118" r="2.2" opacity=".55"/>
+  </g>
+</svg>
