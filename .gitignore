@@ -13,3 +13,10 @@ __pycache__/
 _third_party_unused/
 *.tsbuildinfo
 .vercel/
+# === Higiene NOIACORE (2026-12-13) ===
+*.bak-*
+*.backup-*
+.env
+.env.*
+!.env.example
+!.env.sample
