@@ -1,5 +1,8 @@
 # bluesail3d
 
+> **BlueSails Fleet OS:** [https://bluesails-phone.vercel.app](https://bluesails-phone.vercel.app) — menú de todas las webs de la flota · **Web:** https://bluesail3d.vercel.app · **Repositorio:** belentani7/bluesail3d · © 2026 Todos los derechos reservados (UNLICENSED, sin licencia libre)
+
+
 Proyecto BELENTANI: bluesail3d
 
 > **Ecosistema**: BELENTANI / NOIACORE / PVC-U
