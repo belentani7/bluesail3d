@@ -215,3 +215,7 @@ uv run python -m bluesail3d.server --transport streamable-http --port 8000
 MIT — Ver [LICENSE](LICENSE)
 
 © 2024-2026 Pedro Marcos Santos Belentani — BELENTANI/NOIACORE/PVC-U
+
+## Rights
+
+All rights reserved. See [LICENSE](LICENSE). Third-party licenses and prior grants remain unaffected.
