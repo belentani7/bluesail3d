@@ -2,8 +2,7 @@
 // Personalizar: añadir tests reales del proyecto
 
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 describe('Test setup verification', () => {
   it('should have jest-dom matchers available', () => {

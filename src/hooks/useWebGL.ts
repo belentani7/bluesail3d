@@ -1,8 +1,8 @@
 // hooks/useWebGL.ts — Hook principal para Three.js lifecycle BELENTANI HYPERGL
 // Personalizar: configuración específica de renderer/experience
 
-import { useEffect, useRef, useCallback, useMemo } from 'react';
-import { useFrame, useThree, useLoader } from '@react-three/fiber';
+import { useEffect, useRef, useCallback } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
@@ -16,6 +16,9 @@ import { ChromaticAberrationShader } from 'three/addons/shaders/ChromaticAberrat
 import { useStore } from '../store';
 import type { ExperienceKey } from '../types/global';
 
+// @types/three 0.187 ya no exporta WebGPURenderer.
+type WebGPURenderer = THREE.WebGLRenderer;
+
 // ── HYPERGL: DPR adaptativo y niveles de postprocessing ────────────────
 
 interface QualityLevel {
@@ -25,7 +28,7 @@ interface QualityLevel {
   shadowMap: boolean;
 }
 
-function getQualityLevel(gl: THREE.WebGLRenderer | THREE.WebGPURenderer): QualityLevel {
+function getQualityLevel(_gl: THREE.WebGLRenderer | WebGPURenderer): QualityLevel {
   const hwConcurrency = navigator.hardwareConcurrency || 4;
   const isMobile = /Mobi|Android/i.test(navigator.userAgent);
   const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5);
@@ -172,22 +175,20 @@ const EXPERIENCE_CONFIGS: Record<ExperienceKey, ExperienceConfig> = {
 
 // ── Loaders configurados ──────────────────────────────────────────────
 
-const createGLTFLoader = (renderer: THREE.WebGLRenderer | THREE.WebGPURenderer) => {
+const createGLTFLoader = (renderer: THREE.WebGLRenderer | WebGPURenderer) => {
   const loader = new GLTFLoader();
   loader.setDRACOLoader(new DRACOLoader().setDecoderPath('/vendor/draco/'));
   loader.setMeshoptDecoder(MeshoptDecoder);
-  loader.setKTX2Loader(
-    new KTX2Loader()
-      .setTranscoderPath('/vendor/basis/')
-      .detectGPU(renderer)
-  );
+  const ktx2 = new KTX2Loader().setTranscoderPath('/vendor/basis/');
+  (ktx2 as any).detectGPU(renderer);
+  loader.setKTX2Loader(ktx2);
   return loader;
 }
 
 // ── Hook Principal ────────────────────────────────────────────────────
 
 export function useWebGL(experience: ExperienceKey) {
-  const { scene, camera, setRenderer, setCamera, setScene, performance: perfStore } = useStore();
+  const { setRenderer, setCamera, setScene } = useStore();
   const config = EXPERIENCE_CONFIGS[experience];
   const experienceRef = useRef<THREE.Group | null>(null);
   const loaderRef = useRef<ReturnType<typeof createGLTFLoader> | null>(null);
@@ -223,14 +224,13 @@ export function useWebGL(experience: ExperienceKey) {
     // Configurar camera de la experiencia
     if (config.camera) {
       r3fCamera.position.set(...config.camera.position);
-      r3fCamera.fov = config.camera.fov;
+      (r3fCamera as THREE.PerspectiveCamera).fov = config.camera.fov;
       r3fCamera.near = config.camera.near;
       r3fCamera.far = config.camera.far;
-      r3fCamera.updateProjectionMatrix();
+      (r3fCamera as THREE.PerspectiveCamera).updateProjectionMatrix();
     }
 
     // Configurar renderer optimizado
-    gl.physicallyCorrectLights = true;
     gl.outputColorSpace = THREE.SRGBColorSpace;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
     gl.toneMappingExposure = 1.0;
@@ -252,7 +252,7 @@ export function useWebGL(experience: ExperienceKey) {
 
   // Post-processing setup
   const setupPostProcessing = useCallback((
-    renderer: THREE.WebGLRenderer | THREE.WebGPURenderer,
+    renderer: THREE.WebGLRenderer | WebGPURenderer,
     scene: THREE.Scene,
     camera: THREE.Camera,
     quality: QualityLevel
@@ -322,9 +322,8 @@ export function useWebGL(experience: ExperienceKey) {
         experienceRef.current = experienceGroup;
 
         // 2. Cargar KTX2 textures adicionales
-        const ktx2Loader = new KTX2Loader()
-          .setTranscoderPath('/vendor/basis/')
-          .detectGPU(gl);
+        const ktx2Loader = new KTX2Loader().setTranscoderPath('/vendor/basis/');
+        (ktx2Loader as any).detectGPU(gl);
 
         for (const [name, path] of Object.entries(config.ktx2Paths)) {
           const texture = await ktx2Loader.loadAsync(path);
@@ -362,7 +361,7 @@ export function useWebGL(experience: ExperienceKey) {
       const fps = frameCountRef.current * 1000 / (now - lastTimeRef.current);
       const frameTime = (now - lastTimeRef.current) / frameCountRef.current;
 
-      perfStore.updateMetrics({
+      useStore.getState().updateMetrics({
         fps,
         frameTime,
         drawCalls: gl.info.render.calls,
@@ -406,8 +405,8 @@ export function useWebGL(experience: ExperienceKey) {
     const handleResize = () => {
       gl.setSize(window.innerWidth, window.innerHeight);
       gl.setPixelRatio(qualityRef.current?.dpr || Math.min(window.devicePixelRatio, 1.5));
-      r3fCamera.aspect = window.innerWidth / window.innerHeight;
-      r3fCamera.updateProjectionMatrix();
+      (r3fCamera as THREE.PerspectiveCamera).aspect = window.innerWidth / window.innerHeight;
+      (r3fCamera as THREE.PerspectiveCamera).updateProjectionMatrix();
       composerRef.current?.setSize(window.innerWidth, window.innerHeight);
     };
 
@@ -460,7 +459,7 @@ function disposeThreeObject(obj: THREE.Object3D) {
   });
 }
 
-function estimateGPUMemory(renderer: THREE.WebGLRenderer | THREE.WebGPURenderer): number {
+function estimateGPUMemory(renderer: THREE.WebGLRenderer | WebGPURenderer): number {
   const info = renderer.info;
   let mem = 0;
   // Geometrías: ~bytes por atributo
@@ -506,11 +505,12 @@ export function useComputeShader(experience: ExperienceKey) {
   const computeRef = useRef<string>('');
 
   useEffect(() => {
-    if (!config.shaderPaths.compute) return;
+    const computePath = config.shaderPaths.compute;
+    if (!computePath) return;
 
     const loadCompute = async () => {
       try {
-        const compute = await fetch(config.shaderPaths.compute).then(r => r.text());
+        const compute = await fetch(computePath).then(r => r.text());
         computeRef.current = compute;
       } catch (error) {
         console.error(`Failed to load compute shader for ${experience}:`, error);

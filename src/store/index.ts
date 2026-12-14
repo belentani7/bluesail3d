@@ -5,13 +5,16 @@ import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
 import type { ExperienceKey } from '../types/global';
 
+// @types/three 0.187 ya no exporta WebGPURenderer.
+type WebGPURenderer = THREE.WebGLRenderer;
+
 // ── Types ────────────────────────────────────────────────────────────────
 
 interface WebGLSlice {
-  renderer: THREE.WebGLRenderer | THREE.WebGPURenderer | null;
+  renderer: THREE.WebGLRenderer | WebGPURenderer | null;
   camera: THREE.Camera | null;
   scene: THREE.Scene | null;
-  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer) => void;
+  setRenderer: (r: THREE.WebGLRenderer | WebGPURenderer | null) => void;
   setCamera: (c: THREE.Camera) => void;
   setScene: (s: THREE.Scene) => void;
 }
@@ -123,7 +126,7 @@ const createWebGLSlice = (set: any) => ({
   renderer: null,
   camera: null,
   scene: null,
-  setRenderer: (r: THREE.WebGLRenderer | THREE.WebGPURenderer) => set({ renderer: r }),
+  setRenderer: (r: THREE.WebGLRenderer | WebGPURenderer | null) => set({ renderer: r }),
   setCamera: (c: THREE.Camera) => set({ camera: c }),
   setScene: (s: THREE.Scene) => set({ scene: s }),
 });
@@ -141,7 +144,7 @@ const createAudioSlice = (set: any) => ({
 
 const createAssetsSlice = (set: any) => ({
   loaded: new Map(),
-  loading: new Set(),
+  loading: new Set<string>(),
   failed: new Map(),
   registerAsset: (key: string, asset: unknown) =>
     set((state: any) => {
@@ -165,7 +168,7 @@ const createAssetsSlice = (set: any) => ({
       loading.delete(key);
       return { failed, loading };
     }),
-  getAsset: <T>(key: string) => {
+  getAsset: <T>(_key: string): T | null => {
     // This is a getter, not a setter - use directly from state
     return null; // Placeholder, actual access via useStore.getState().loaded.get(key)
   },
@@ -189,11 +192,11 @@ const createMCPSlice = (set: any) => ({
       connections.delete(name);
       return { connections };
     }),
-  callTool: async (server: string, tool: string, args: unknown) => {
+  callTool: async (_server: string, _tool: string, _args: unknown) => {
     // Implementation delegated to mcp/client.ts
     return null;
   },
-  getResource: async (uri: string) => {
+  getResource: async (_uri: string) => {
     // Implementation delegated to mcp/client.ts
     return null;
   },
@@ -245,8 +248,9 @@ const createPerformanceSlice = (set: any) => ({
 
 const createExperienceSlice = (set: any) => ({
   current: 'genesis' as ExperienceKey,
+  experience: 'genesis' as ExperienceKey,
   available: ['genesis', 'traicion', 'omega'] as ExperienceKey[],
-  setExperience: (exp: ExperienceKey) => set({ current: exp }),
+  setExperience: (exp: ExperienceKey) => set({ current: exp, experience: exp }),
   registerExperience: (exp: ExperienceKey) =>
     set((state: any) => {
       if (!state.available.includes(exp)) {

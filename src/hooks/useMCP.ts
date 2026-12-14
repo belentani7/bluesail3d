@@ -100,15 +100,7 @@ const STANDARD_MCP_SERVERS: MCPServerConfig[] = [
 ];
 
 export function useMCP() {
-  const {
-    connections,
-    tools,
-    resources,
-    connect,
-    disconnect,
-    callTool,
-    getResource,
-  } = useStore();
+  const { tools, resources, callTool, getResource } = useStore();
 
   const clientsRef = useRef<Map<string, MCPClient>>(new Map());
   const [availableTools, setAvailableTools] = useState<MCPTool[]>([]);
@@ -342,7 +334,7 @@ export function useMCP() {
       .forEach(config => connectServer(config));
 
     return () => {
-      clientsRef.current.forEach((client, name) => client.disconnect());
+      clientsRef.current.forEach((client) => client.disconnect());
       clientsRef.current.clear();
     };
   }, [connectServer]);

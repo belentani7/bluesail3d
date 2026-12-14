@@ -8,7 +8,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { Audio } from 'three';
 
 interface AssetManifest {
   geometry: Record<string, string>;      // key -> .glb path
@@ -68,9 +67,6 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
     setLoading,
     setFailed,
     getAsset,
-    loaded,
-    loading,
-    failed,
   } = useStore();
 
   const loaderRefs = useRef({
@@ -79,7 +75,7 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
     draco: null as DRACOLoader | null,
     texture: new THREE.TextureLoader(),
     audio: new AudioLoader(),
-    font: new THREE.FontLoader(),
+    font: new (THREE as any).FontLoader(),
     file: new THREE.FileLoader(),
   });
 
@@ -87,21 +83,17 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
 
   // Inicializar loaders
   useEffect(() => {
-    const { gl } = useStore.getState();
+    const gl = (useStore.getState() as any).gl as THREE.WebGLRenderer | null;
     if (gl) {
       loaderRefs.current.gltf = new GLTFLoader();
       loaderRefs.current.gltf.setDRACOLoader(
         new DRACOLoader().setDecoderPath('/vendor/draco/')
       );
       loaderRefs.current.gltf.setMeshoptDecoder(MeshoptDecoder);
-      loaderRefs.current.gltf.setKTX2Loader(
-        new KTX2Loader()
-          .setTranscoderPath('/vendor/basis/')
-          .detectGPU(gl)
-      );
-      loaderRefs.current.ktx2 = new KTX2Loader()
-        .setTranscoderPath('/vendor/basis/')
-        .detectGPU(gl);
+      const ktx2 = new KTX2Loader().setTranscoderPath('/vendor/basis/');
+      (ktx2 as any).detectGPU(gl);
+      loaderRefs.current.gltf.setKTX2Loader(ktx2);
+      loaderRefs.current.ktx2 = ktx2;
     }
   }, []);
 
@@ -158,7 +150,7 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
     }
   }, [registerAsset, setLoading, setFailed]);
 
-  const loadKTX2 = useCallback(async (key: string, path: string, options: LoadOptions = {}) => {
+  const loadKTX2 = useCallback(async (key: string, path: string, _options: LoadOptions = {}) => {
     if (!loaderRefs.current.ktx2) throw new Error('KTX2Loader not initialized');
 
     setLoading(key, true);
@@ -282,14 +274,14 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
     const categories = [
       { items: manifest.geometry, loader: loadGLB },
       { items: manifest.textures, loader: loadKTX2 },
-      { items: manifest.shaders, loader: (k, v) => loadShader(k, v.vert, v.frag, v.comp) },
-      { items: manifest.audio, loader: (k, v) => loadAudio(k, v.url, v.format) },
+      { items: manifest.shaders, loader: (k: string, v: any) => loadShader(k, v.vert, v.frag, v.comp) },
+      { items: manifest.audio, loader: (k: string, v: any) => loadAudio(k, v.url, v.format) },
       { items: manifest.fonts, loader: loadFont },
       { items: manifest.images, loader: loadImage },
       { items: manifest.data, loader: loadData },
     ];
 
-    for (const { items, loader } of categories) {
+    for (const { items } of categories) {
       total += Object.keys(items).length;
     }
 
@@ -299,11 +291,11 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
           try {
             let result;
             if ('vert' in value) {
-              result = await loader(key, value.vert, value.frag, value.comp);
+              result = await (loader as any)(key, value.vert, value.frag, value.comp);
             } else if ('url' in value && 'format' in value) {
-              result = await loader(key, value.url, value.format);
+              result = await (loader as any)(key, value.url, value.format);
             } else {
-              result = await loader(key, value as string);
+              result = await (loader as any)(key, value as string);
             }
             results.set(key, result);
             loaded++;
@@ -346,11 +338,11 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
         try {
           let result;
           if ('vert' in value) {
-            result = await loader(key, value.vert, value.frag, value.comp);
+            result = await (loader as any)(key, value.vert, value.frag, value.comp);
           } else if ('url' in value && 'format' in value) {
-            result = await loader(key, value.url, value.format);
+            result = await (loader as any)(key, value.url, value.format);
           } else {
-            result = await loader(key, value as string);
+            result = await (loader as any)(key, value as string);
           }
           results[key] = result;
         } catch (error) {
@@ -371,7 +363,7 @@ export function useAssets(manifest: AssetManifest = DEFAULT_MANIFEST) {
   const getTexture = useCallback(<T = THREE.Texture>(key: string) => getAsset<T>(key), [getAsset]);
   const getShader = useCallback((key: string) => getAsset<{ vertex: string; fragment: string; compute?: string }>(key), [getAsset]);
   const getAudioBuffer = useCallback((key: string) => getAsset<{ buffer: AudioBuffer; format: string }>(key), [getAsset]);
-  const getFont = useCallback(<T = THREE.Font>(key: string) => getAsset<T>(key), [getAsset]);
+  const getFont = useCallback(<T = unknown>(key: string) => getAsset<T>(key), [getAsset]);
   const getImage = useCallback(<T = THREE.Texture>(key: string) => getAsset<T>(key), [getAsset]);
   const getData = useCallback(<T = unknown>(key: string) => getAsset<T>(key), [getAsset]);
 

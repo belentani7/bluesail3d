@@ -2,7 +2,7 @@
 // Personalizar: añadir mocks globales específicos del proyecto
 
 import '@testing-library/jest-dom';
-import { vi } from 'vitest';
+import { vi, beforeAll, afterAll } from 'vitest';
 
 // Mock de ResizeObserver (necesario para algunos componentes)
 global.ResizeObserver = class ResizeObserver {
@@ -12,7 +12,7 @@ global.ResizeObserver = class ResizeObserver {
 };
 
 // Mock de IntersectionObserver
-global.IntersectionObserver = class IntersectionObserver {
+(global as any).IntersectionObserver = class {
   observe() {}
   unobserve() {}
   disconnect() {}
@@ -34,8 +34,8 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 // Mock de requestAnimationFrame
-global.requestAnimationFrame = vi.fn(cb => setTimeout(cb, 16));
-global.cancelAnimationFrame = vi.fn(id => clearTimeout(id));
+(global as any).requestAnimationFrame = vi.fn((cb: FrameRequestCallback) => setTimeout(cb, 16));
+(global as any).cancelAnimationFrame = vi.fn((id: number) => clearTimeout(id));
 
 // Mock de crypto.randomUUID
 Object.defineProperty(global, 'crypto', {
