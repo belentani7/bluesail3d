@@ -2,9 +2,9 @@
 
 ## ¿Qué es este repositorio
 
-`bluesail3d` — Proyecto BELENTANI: bluesail3d
+`_TEMPLATES` — Proyecto BELENTANI: _TEMPLATES
 
-**Tipo**: webgl-experience (web-app | python-lib | mcp-server | webgl-experience | data-pipeline | monorepo-package | documentation)
+**Tipo**: config (web-app | python-lib | mcp-server | webgl-experience | data-pipeline | monorepo-package | documentation)
 
 ## Stack Unificado
 
@@ -59,8 +59,8 @@
 ### Python (uv)
 ```bash
 uv sync                    # Instala deps desde uv.lock
-uv run python -m {{MODULE}}  # Ejecuta módulo
-uv add {{PACKAGE}}         # Añade dependencia
+uv run python -m _TEMPLATES  # Ejecuta módulo
+uv add paquete         # Añade dependencia
 ```
 
 ### Node.js (pnpm)
@@ -114,4 +114,4 @@ MIT (código del ecosistema © Pedro Marcos Santos Belentani).
 
 ---
 
-*Plantilla generada por NOIACORE forge. Personalizar bluesail3d, Proyecto BELENTANI: bluesail3d, webgl-experience, {{MODULE}} antes de usar.*
+*Plantilla generada por NOIACORE forge. Personalizar _TEMPLATES, Proyecto BELENTANI: _TEMPLATES, config, _TEMPLATES antes de usar.*

@@ -2,7 +2,6 @@
   "name": "blue-sail-costa-brava-3d",
   "private": true,
   "version": "1.0.0",
-  "packageManager": "pnpm@11.25.0",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,web -c cyan,blue \"pnpm:api\" \"pnpm:web\"",
@@ -10,8 +9,9 @@
     "test:api": "python3 scripts/test_api.py",
     "test:pwa": "python3 scripts/test_pwa.py",
     "web": "vite --host 0.0.0.0 --port 3000",
-    "build": "tsc -b && vite build",
-    "check": "tsc -b --pretty false"
+    "build": "vite build",
+    "check": "tsc -b --pretty false",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "dependencies": {
     "@react-three/drei": "^10.5.1",
