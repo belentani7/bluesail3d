@@ -1,4 +1,4 @@
-﻿import React, { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+﻿import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { detectAdaptiveQuality, type AdaptiveQualityConfig } from './adaptiveQuality';
 import { ShaderRegistry } from './ShaderRegistry';
 
@@ -23,11 +23,11 @@ export function WebGLProvider({ children }: { children: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const registryRef = useRef<ShaderRegistry | null>(null);
   const rafRef = useRef<number | null>(null);
-  const [quality, setQuality] = useState<AdaptiveQualityConfig>(detectAdaptiveQuality());
+  const [quality] = useState<AdaptiveQualityConfig>(detectAdaptiveQuality());
   const [isSupported, setIsSupported] = useState(false);
   const [isActive, setIsActive] = useState(false);
 
-  const [registry] = useState(() => null);
+  
 
   // Create canvas and WebGL2 context lazily
   useEffect(() => {
@@ -150,4 +150,5 @@ export function WebGLProvider({ children }: { children: ReactNode }) {
 export function useWebGL() {
   return useContext(WebGLContext);
 }
+
 

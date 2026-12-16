@@ -25,7 +25,7 @@ export class AudioEngine {
   private gain: GainNode | null = null;
   private config: AudioEngineConfig;
   private state: AudioEngineState = 'suspended';
-  private started = false;
+  
 
   private frequencyData: Float32Array | null = null;
   private timeDomainData: Float32Array | null = null;
@@ -93,7 +93,7 @@ export class AudioEngine {
       await ctx.resume();
     }
     this.state = 'running';
-    this.started = true;
+    
   }
 
   async suspend(): Promise<void> {
@@ -113,7 +113,7 @@ export class AudioEngine {
     this.analyser = null;
     this.gain = null;
     this.state = 'closed';
-    this.started = false;
+    
   }
 
   setGain(value: number): void {
@@ -207,7 +207,8 @@ export class AudioEngine {
     this.frequencyData = null;
     this.timeDomainData = null;
     this.state = 'closed';
-    this.started = false;
+    
   }
 }
+
 
